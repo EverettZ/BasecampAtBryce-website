@@ -93,6 +93,8 @@ Suggested hosting settings: build command `npm run build`, output directory `dis
 
 Property amenities, sleeping arrangements, host introduction, and check-in (after 4 PM) / checkout (before 10 AM) were checked against the owner’s [Airbnb listing](https://www.airbnb.com/rooms/1809783027232604288).
 
+Content was rechecked on November 29, 2026. The fireplaces are decorative and cannot be used. The owner supplied the planned 6–7 person hot tub, 6 person sauna, and custom wooded fire pit area on the newly paved back patio, with estimated completion in January 2027. `patioPreview` in `src/content.ts` and its FAQ explicitly mark these as not yet available; update both when the owner confirms completion.
+
 Activity and guide links:
 
 - [Lake Laura](https://bryceresort.com/summer/lake-laura) — seasonal lake access, rentals, and trail information.

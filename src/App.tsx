@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BedDouble, ChevronDown, ChevronLeft, ChevronRight, Coffee, Gamepad2, House, MapPin, Menu, Trees, Waves, X } from 'lucide-react';
 import { Soundtrack } from './Soundtrack';
 import { ActivityScene, AdventureLandscape, LakeDoodle, MotionToggle, WhimsyFrame } from './Whimsy';
-import { activities, bedrooms, comforts, faqs, links, navigation, photos, property, recommendations, type Photo } from './content';
+import { activities, bedrooms, comforts, faqs, links, navigation, patioPreview, photos, property, recommendations, type Photo } from './content';
 
 const icons = { coffee: Coffee, trees: Trees, games: Gamepad2, home: House };
 
@@ -105,6 +105,14 @@ export default function App() {
         <div className="home-photos"><button className="photo-button home-photo-large" onClick={() => openPhoto('living')} aria-label="The best days end right here. Open living room photo in gallery"><PropertyImage id="living" parallax={16} /><span className="photo-caption">The best days end right here.</span></button><div className="home-photo-secondary"><button className="photo-button" onClick={() => openPhoto('deck')} aria-label="Open deck photo in gallery"><PropertyImage id="deck" parallax={10} sizes="(max-width: 700px) 100vw, 35vw" /></button><div className="photo-aside"><span className="little-line" /><p>Fresh air.<br />A full cup.<br /><em>No rush.</em></p></div></div></div>
         <div className="comfort-grid">{comforts.map(item => { const Icon = icons[item.icon]; return <div className="comfort" key={item.title}><Icon aria-hidden="true" strokeWidth={1.3} /><h3>{item.title}</h3><p>{item.text}</p></div>; })}</div>
         <div className="home-extras"><span><Trees size={17} /> Mountain views</span><span>Wi-Fi & workspace</span><span>{property.parking}</span><span>Washer & dryer</span><span>Air conditioning</span></div>
+        <p className="fireplace-note">{property.fireplaceNote}</p>
+        <aside className="patio-preview" aria-labelledby="patio-title">
+          <p className="eyebrow">{patioPreview.status}</p>
+          <h3 id="patio-title">{patioPreview.title}</h3>
+          <p className="patio-intro">{patioPreview.description}</p>
+          <dl className="patio-amenities">{patioPreview.amenities.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}</dl>
+          <p className="patio-note">{patioPreview.note}</p>
+        </aside>
       </section>
 
       <section className="gallery-section section" aria-labelledby="photos-title"><div className="section-heading"><div><p className="eyebrow">COME ON IN</p><h2 id="photos-title">Picture yourself <em>here.</em></h2></div>{photos.length > 0 && <button className="button button-outline" onClick={() => setGalleryIndex(0)}>View all {photos.length} photos</button>}</div><div className="photo-mosaic">{['kitchen', 'coffee', 'game-room', 'kids'].map((id, index) => <button className={`photo-button mosaic-${index}`} key={id} onClick={() => openPhoto(id)} aria-label={`Open ${photos.find(photo => photo.id === id)?.caption ?? id} photo in gallery`}><PropertyImage id={id} sizes="(max-width: 700px) 50vw, 30vw" /><span className="photo-caption">{photos.find(photo => photo.id === id)?.caption}</span></button>)}</div></section>
