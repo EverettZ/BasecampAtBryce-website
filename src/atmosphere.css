@@ -1,3 +1,21 @@
+.whimsical-site .lake-section { grid-template-columns: 1fr; }
+.whimsical-site .lake-photo { min-height: 0; height: auto; aspect-ratio: 8 / 3; }
+.whimsical-site .lake-photo > img { width: 100%; height: 100%; object-fit: contain; }
+.whimsical-site .lake-photo .lake-doodle { width: clamp(84px, 14vw, 200px); }
+.whimsical-site .lake-content { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; width: 100%; max-width: 1400px; margin: auto; }
+.lake-summary > p:not(.eyebrow), .lake-details .lake-small { color: #e0e6dc; font-size: 1rem; line-height: 1.9; }
+.lake-details .lake-loop { margin-top: 0; }
+.lake-details .lake-small { font-size: .875rem; }
+.lake-details > .text-link { margin-top: 20px; color: #f8f8ef; }
+.lake-details > .text-link:hover { color: #d2c3a4; }
+@media (max-width: 850px) {
+  .whimsical-site .lake-content { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (max-width: 600px) {
+  .whimsical-site .lake-photo-label { bottom: 10px; left: 12px; padding: 8px 10px; }
+  .whimsical-site .lake-photo .lake-doodle { right: 10px; top: 8px; }
+}
+
 .bedroom > p.bedroom-note { display: block; margin-top: 8px; font-size: .875rem; line-height: 1.6; }
 .fireplace-note { margin-top: 20px; color: var(--muted); font-size: .875rem; }
 .patio-preview { margin-top: 42px; padding: clamp(24px, 4vw, 48px); border: 1px dashed #8a9c89; border-radius: 14px; background: #edf0e3; }
