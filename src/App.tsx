@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BedDouble, ChevronDown, ChevronLeft, ChevronRight, Coffee, Gamepad2, House, MapPin, Menu, Trees, Waves, X } from 'lucide-react';
+import { AnalyticsPrivacy, trackBookingClick } from './Analytics';
 import { Soundtrack } from './Soundtrack';
 import { ActivityScene, AdventureLandscape, LakeDoodle, MotionToggle, WhimsyFrame } from './Whimsy';
 import { activities, bedrooms, comforts, familyStay, faqs, links, navigation, patioPreview, photos, property, recommendations, type Photo } from './content';
@@ -10,8 +11,8 @@ function MountainMark({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox="0 0 76 48" fill="none" aria-hidden="true"><path d="m4 39 25-33 16 22 10-13 17 24H4Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="m20 18 9 5 6-9M8 46h60" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>;
 }
 
-function BookingLink({ className = '', children = 'Check availability on Airbnb' }: { className?: string; children?: ReactNode }) {
-  return <a className={`button ${className}`} href={property.bookingUrl} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
+function BookingLink({ className = '', children = 'Check availability on Airbnb', placement }: { className?: string; children?: ReactNode; placement: 'header' | 'hero' | 'closing' | 'mobile' }) {
+  return <a className={`button ${className}`} href={property.bookingUrl} onClick={() => trackBookingClick(placement)} data-booking-placement={placement} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
 }
 
 function ExternalLink({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
@@ -87,12 +88,12 @@ export default function App() {
       <a className="brand" href="#top" aria-label="Basecamp at Bryce, home"><MountainMark /><span><span className="brand-name">BASECAMP</span>{' '}<span className="brand-subtitle">AT BRYCE</span></span></a>
       <MotionToggle />
       <button ref={menuButton} className="menu-toggle icon-button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-      <nav ref={navRef} id="main-navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<BookingLink className="header-booking">Plan your stay</BookingLink></nav>
+      <nav ref={navRef} id="main-navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<BookingLink placement="header" className="header-booking">Plan your stay</BookingLink></nav>
     </header>
 
     <main id="main">
       <section id="top" className="hero" aria-labelledby="hero-title">
-        <div className="hero-content"><p className="eyebrow"><MapPin size={14} /> BASYE, VIRGINIA · SHENANDOAH VALLEY</p><p className="hero-property-name">The Basecamp at Bryce</p><h1 id="hero-title">Slow mornings.<br /><em>Mountain adventures.</em></h1><p className="hero-description">{familyStay.hero}</p><BookingLink className="button-light" /><p className="hero-booking-note">Your next getaway starts here.</p><Soundtrack /></div>
+        <div className="hero-content"><p className="eyebrow"><MapPin size={14} /> BASYE, VIRGINIA · SHENANDOAH VALLEY</p><p className="hero-property-name">The Basecamp at Bryce</p><h1 id="hero-title">Slow mornings.<br /><em>Mountain adventures.</em></h1><p className="hero-description">{familyStay.hero}</p><BookingLink placement="hero" className="button-light" /><p className="hero-booking-note">Your next getaway starts here.</p><Soundtrack /></div>
         <div className="hero-postcard"><div className="postcard-photo"><PropertyImage id="exterior" className="hero-image" priority parallax={14} sizes="(max-width: 700px) 90vw, 42vw" /></div><span className="postcard-caption">The Basecamp at Bryce · Basye, Virginia</span><span className="postcard-stamp" aria-hidden="true"><MountainMark /></span></div>
         <AdventureLandscape />
         <a className="hero-scroll" href="#the-home">SETTLE IN <ChevronDown size={18} /></a><span className="hero-side-note">A LITTLE CLOSER TO WHAT MATTERS</span>
@@ -129,11 +130,12 @@ export default function App() {
 
       <section className="section faq-section" aria-labelledby="faq-title"><div><p className="eyebrow">BEFORE YOU PACK</p><h2 id="faq-title">A few good<br /><em>things to know.</em></h2></div><div className="faq-list">{faqs.map(item => <details key={item.question}><summary>{item.question}<ChevronDown size={18} aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div></section>
 
-      <section className="booking-section" aria-labelledby="booking-title"><p className="eyebrow">FRESH AIR IS CALLING</p><h2 id="booking-title">See you at <em>Basecamp.</em></h2><p>Bring your people. Leave a little room for adventure.</p><BookingLink className="button-light" /><p className="booking-note">View dates, pricing, and all the details on Airbnb.</p></section>
+      <section className="booking-section" aria-labelledby="booking-title"><p className="eyebrow">FRESH AIR IS CALLING</p><h2 id="booking-title">See you at <em>Basecamp.</em></h2><p>Bring your people. Leave a little room for adventure.</p><BookingLink placement="closing" className="button-light" /><p className="booking-note">View dates, pricing, and all the details on Airbnb.</p></section>
     </main>
+    <div className="analytics-footer"><AnalyticsPrivacy /></div>
 
     <footer className="site-footer"><a href="#top" className="brand"><MountainMark /><span><span className="brand-name">BASECAMP</span>{' '}<span className="brand-subtitle">AT BRYCE</span></span></a><p>Basye, Virginia<br /><span>Good days start here.</span></p><div><p>© {new Date().getFullYear()} The Basecamp at Bryce</p><p className="footer-disclaimer">An independently hosted vacation home.<br />Resort activities are operated separately by Bryce Resort.</p></div></footer>
-    <div className="mobile-booking"><div><strong>The Basecamp at Bryce</strong><span>8 guests · 4 bedrooms</span></div><div id="mobile-sound-slot" /><BookingLink>Check availability</BookingLink></div>
+    <div className="mobile-booking"><div><strong>The Basecamp at Bryce</strong><span>8 guests · 4 bedrooms</span></div><div id="mobile-sound-slot" /><BookingLink placement="mobile">Check availability</BookingLink></div>
     {galleryIndex !== null && photos.length > 0 && <Gallery initialIndex={galleryIndex} onClose={() => setGalleryIndex(null)} />}
   </WhimsyFrame>;
 }

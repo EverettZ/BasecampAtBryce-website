@@ -33,7 +33,7 @@ export const links = { lakeLaura: 'https://bryceresort.com/summer/lake-laura' };
 
 export const familyStay = {
   hero: 'Bring two families or your favorite small group. Four bedrooms, 3.5 baths, and room to unwind.',
-  introduction: 'Share a mountain getaway with another family, or bring your favorite small group. With four bedrooms, 3.5 bathrooms, and space for up to 8 guests, Basecamp makes it easy to spend time together and still find a quiet corner.',
+  introduction: 'Our four-bedroom vacation rental in Basye, Virginia, is in the Bryce Resort community near Lake Laura. Share a mountain getaway with another family or your favorite small group: 3.5 bathrooms and space for up to 8 guests make it easy to spend time together and still find a quiet corner.',
   everyday: 'Gather in the main living room, head downstairs for ping-pong and arcade games, or let little explorers settle into the woodland play area. A fully equipped kitchen and screened-in and open-air decks make shared meals and slow mornings part of the stay.',
   bedrooms: 'One king, three queens, and one single bed.\nFour bedrooms for a group of up to 8.',
 } as const;

@@ -1,3 +1,16 @@
+.analytics-footer { padding: 24px max(6vw, 24px); background: #edf0e3; }
+.analytics-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-bottom: 24px; }
+.analytics-notice > div:first-child { flex: 1 1 340px; }
+.analytics-notice h2 { font-size: 2rem; margin-bottom: 8px; }
+.analytics-notice p { max-width: 700px; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.privacy-link, .analytics-actions > .text-link { border: 0; padding: 10px 0; min-height: 44px; background: transparent; }
+.privacy-dialog { max-width: 700px; width: calc(100% - 32px); max-height: 85dvh; border: 1px solid #8a9c89; border-radius: 12px; background: #faf6ec; color: #284b40; padding: clamp(24px, 4vw, 40px); }
+.privacy-dialog::backdrop { background: #183d35b3; }
+.privacy-dialog h2 { font-size: 2.5rem; margin-bottom: 22px; }
+.privacy-dialog p { margin: 16px 0; font-size: 1rem; }
+.privacy-close { margin-top: 24px; }
+
 .whimsical-site .lake-section { grid-template-columns: 1fr; }
 .whimsical-site .lake-photo { min-height: 0; height: auto; aspect-ratio: 8 / 3; }
 .whimsical-site .lake-photo > img { width: 100%; height: 100%; object-fit: contain; }

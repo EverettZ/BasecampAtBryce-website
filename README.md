@@ -85,7 +85,7 @@ When the final public URL is known, include it at build time to generate an abso
 SITE_URL=https://your-domain.example/ sh scripts/npm run build
 ```
 
-Use the full path if deploying in a subdirectory. Without `SITE_URL`, local preview works and social-image metadata remains relative. A sitemap can be added once the final domain is known. `public/robots.txt` allows indexing; the local preview is only bound to this computer.
+Use the full path if deploying in a subdirectory. Without `SITE_URL`, local preview works and social-image metadata remains relative. `public/sitemap.xml` lists the canonical homepage and `public/robots.txt` points to it. Update both if the domain changes; section anchors are not separate pages. The local preview is only bound to this computer.
 
 Suggested hosting settings: build command `npm run build`, output directory `dist`. Cache fingerprinted `assets/` files for one year with `immutable`; revalidate HTML. Revalidate stable image filenames when replacing photos, or purge the host’s image cache. Enable HTTPS and text compression through the host.
 
@@ -104,4 +104,16 @@ Activity and guide links:
 - [Bryce skiing](https://bryceresort.com/winter/ski-and-snowboard), [bike park](https://bryceresort.com/summer/bike-park), and [golf](https://bryceresort.com/summer/golf-course).
 - [Pale Fire Basye](https://www.palefirebrewing.com/basye/), [Shenandoah Caverns](https://shenandoahcaverns.com/tickets-and-tours/), [Cave Ridge Vineyard](https://www.caveridge.com/visitus), and [Shenandoah Valley Music Festival](https://musicfest.org/about/venue/).
 
-No rates, availability, review scores, testimonials, exact travel times, or included resort privileges are invented. Airbnb remains the source for bookings and current house policies. External sites remain the source for activity operations. There is no analytics or tracking code.
+No rates, availability, review scores, testimonials, exact travel times, or included resort privileges are invented. Airbnb remains the source for bookings and current house policies. External sites remain the source for activity operations.
+
+## Search and optional measurement
+
+The homepage title and introductory copy describe the vacation rental, Basye, Bryce Resort, and Lake Laura. Keep the `google-site-verification` meta tag in `index.html` to retain the owner's Search Console verification.
+
+Google Analytics is configured with the public GitHub Actions repository variable `GA_MEASUREMENT_ID`, exposed to the build as `VITE_GA_MEASUREMENT_ID`. For a local build, supply the same environment variable. Without a valid `G-…` ID, Analytics stays disconnected. The visitor must allow optional analytics before the Google tag loads; the privacy control allows later changes. Google signals and advertising personalization are disabled. Automatic enhanced measurement is off in the web stream; custom booking events are explicit. The site's privacy notice describes these choices and links to Google's explanation.
+
+Every Airbnb button sends `airbnb_booking_click` only after consent, with `booking_button` set to `header`, `hero`, `closing`, or `mobile`. This is booking interest, not a completed reservation or revenue event. Do not assign it purchase revenue. Google Analytics cannot observe the Airbnb checkout through this site. Consent-based measurement will exclude visitors who decline or block tracking.
+
+Campaign links may use `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and `utm_term`; use campaign labels, never guest names, email addresses, or other personal details. Other query parameters and section fragments are removed from the page URL sent to Analytics (Google Ads' `gclid` is retained for attribution). Referrer query strings are also removed. Example: `https://basecamp.atbryce.com/?utm_source=instagram&utm_medium=social&utm_campaign=winter_family_stays`.
+
+The supplied AdSense snippet is intentionally not installed: the owner wants to promote the home and measure interest, rather than display third-party advertising. No paid ad campaigns are created or funded by this code.

@@ -37,6 +37,7 @@ jobs:
         run: SITE_URL="${PAGES_URL/#http:/https:}" npm run build
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
       - name: Verify content and photos
         run: npm run check:content
