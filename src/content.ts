@@ -31,6 +31,13 @@ export const property = {
 
 export const links = { lakeLaura: 'https://bryceresort.com/summer/lake-laura' };
 
+export const familyStay = {
+  hero: 'Bring two families or your favorite small group. Four bedrooms, 3.5 baths, and room to unwind.',
+  introduction: 'Share a mountain getaway with another family, or bring your favorite small group. With four bedrooms, 3.5 bathrooms, and space for up to 8 guests, Basecamp makes it easy to spend time together and still find a quiet corner.',
+  everyday: 'Gather in the main living room, head downstairs for ping-pong and arcade games, or let little explorers settle into the woodland play area. A fully equipped kitchen and screened-in and open-air decks make shared meals and slow mornings part of the stay.',
+  bedrooms: 'One king, three queens, and one single bed.\nFour bedrooms for a group of up to 8.',
+} as const;
+
 export const patioPreview = {
   status: 'COMING JANUARY 2027 · ESTIMATED',
   title: 'A little more room to unwind.',
@@ -51,17 +58,17 @@ export const navigation = [
 ];
 
 export const comforts = [
-  { icon: 'coffee', title: 'Your morning, made', text: 'A fully stocked coffee bar. A favorite mug. Nowhere you have to be.' },
+  { icon: 'coffee', title: 'Your morning, made', text: 'Brew a full pot or a single Keurig cup, then make it your own with flavored syrups at the stocked coffee bar.' },
   { icon: 'trees', title: 'A little room to breathe', text: 'Screened-in and open-air decks for mountain air and long conversations.' },
-  { icon: 'games', title: 'Good times, all together', text: 'A downstairs game room and a woodland-themed play area for little explorers.' },
-  { icon: 'home', title: 'Make yourself at home', text: 'A fully equipped kitchen for meals together, and plenty of space to settle into your own rhythm.' },
+  { icon: 'games', title: 'A little friendly competition', text: 'Ping-pong, Pac-Man, and racing and golf arcade games downstairs. A woodland play tent for little explorers.' },
+  { icon: 'home', title: 'Together, with room to spread out', text: 'Four bedrooms and 3.5 bathrooms for up to 8 guests, a fully equipped kitchen, and living areas on the main and lower levels.' },
 ] as const;
 
 export const bedrooms = [
-  { id: 'bedroom-1', name: 'Bedroom one', bed: '1 king bed', note: 'A restful place to end the day.' },
-  { id: 'bedroom-2', name: 'Bedroom two', bed: '1 queen bed', note: 'Sleep in. You’re on mountain time.' },
-  { id: 'bedroom-3', name: 'Bedroom three', bed: '1 queen bed + 1 single bed', note: 'A little extra room for your crew.' },
-  { id: 'bedroom-4', name: 'Bedroom four', bed: '1 queen bed', note: 'Unpack, unwind, and stay awhile.' },
+  { id: 'bedroom-1', name: 'Bedroom one', bed: '1 king bed', note: 'Main floor · Ski-inspired' },
+  { id: 'bedroom-2', name: 'Bedroom two', bed: '1 queen bed', note: 'Upstairs · Golf-inspired' },
+  { id: 'bedroom-3', name: 'Bedroom three', bed: '1 queen bed + 1 single bed', note: 'Upstairs · Lake-inspired' },
+  { id: 'bedroom-4', name: 'Bedroom four', bed: '1 queen bed', note: 'Lower level · Bike-inspired' },
 ];
 
 export const activities = [
@@ -79,6 +86,7 @@ export const recommendations = [
 
 export const faqs = [
   { question: 'How many people can stay?', answer: 'The home welcomes up to 8 guests, with 4 bedrooms, 5 beds, and 3.5 bathrooms. Sleeping arrangements include one king, three queens, and one single bed.' },
+  { question: 'Is Basecamp a good fit for two families?', answer: 'For two families totaling up to 8 guests, there are four bedrooms across three levels, 3.5 bathrooms, a main living room, and a downstairs living and game area. Kids have a woodland-themed play space, while the kitchen and decks offer places to gather. Check the bedroom arrangements above to make sure they work for your group.' },
   { question: 'How do we check availability and book?', answer: 'All bookings are made through Airbnb. Use any “Check availability on Airbnb” button to see current dates, the full price for your stay, house rules, and the cancellation policy that applies to your reservation.' },
   { question: 'What are the check-in and checkout times?', answer: `Check-in is ${property.checkIn.toLowerCase()} and checkout is ${property.checkOut.toLowerCase()}. The home offers self check-in with a smart lock. Arrival details are shared through your reservation.` },
   { question: 'Can we use the fireplaces?', answer: property.fireplaceNote },

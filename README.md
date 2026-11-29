@@ -95,6 +95,8 @@ Property amenities, sleeping arrangements, host introduction, and check-in (afte
 
 Content was rechecked on November 29, 2026. The fireplaces are decorative and cannot be used. The owner supplied the planned 6–7 person hot tub, 6 person sauna, and custom wooded fire pit area on the newly paved back patio, with estimated completion in January 2027. `patioPreview` in `src/content.ts` and its FAQ explicitly mark these as not yet available; update both when the owner confirms completion.
 
+Family-focused copy highlights two families or a small group totaling up to 8 guests. Coffee equipment, flavored syrups, ping-pong, arcade games, play tent, and room locations were checked against the supplied original property photos. No dining seat count or baby-equipment inventory is claimed. There are no guest testimonials or completed-patio photos; add those only when available and verified.
+
 Activity and guide links:
 
 - [Lake Laura](https://bryceresort.com/summer/lake-laura) — seasonal lake access, rentals, and trail information.

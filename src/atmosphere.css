@@ -1,3 +1,4 @@
+.bedroom > p.bedroom-note { display: block; margin-top: 8px; font-size: .875rem; line-height: 1.6; }
 .fireplace-note { margin-top: 20px; color: var(--muted); font-size: .875rem; }
 .patio-preview { margin-top: 42px; padding: clamp(24px, 4vw, 48px); border: 1px dashed #8a9c89; border-radius: 14px; background: #edf0e3; }
 .patio-preview .eyebrow { margin-bottom: 14px; color: #476047; font-size: .875rem; }
