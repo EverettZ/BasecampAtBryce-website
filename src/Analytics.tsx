@@ -56,6 +56,7 @@ export function AnalyticsPrivacy() {
   useEffect(() => {
     const saved = savedChoice();
     setChoice(saved);
+    if (configured && saved === null) setOpen(true);
     if (saved === 'granted') enable();
   }, []);
   useEffect(() => {
@@ -68,6 +69,7 @@ export function AnalyticsPrivacy() {
   const choose = (next: Exclude<Choice, null>) => {
     try { localStorage.setItem(preferenceKey, next); } catch { /* Choice works for this visit. */ }
     setChoice(next);
+    setOpen(false);
     if (next === 'granted') enable();
     else if (enabled) {
       // Google checks this flag before sending any further hits.
@@ -76,15 +78,17 @@ export function AnalyticsPrivacy() {
     }
   };
   return <>
-    {configured && choice === null && <section className="analytics-notice" aria-label="Optional website analytics"><div><h2>Help us improve Basecamp</h2><p>May we use Google Analytics cookies to understand visits and clicks to Airbnb? Optional; booking works either way.</p></div><div className="analytics-actions"><button className="button" onClick={() => choose('granted')}>Allow analytics</button><button className="button button-outline" onClick={() => choose('denied')}>No thanks</button><button className="text-link" onClick={() => setOpen(true)}>Privacy details</button></div></section>}
     <button className="privacy-link text-link" onClick={() => setOpen(true)}>Privacy & analytics</button>
     {open && <dialog ref={dialog} className="privacy-dialog" aria-labelledby="privacy-title" onCancel={() => setOpen(false)}>
-      <h2 ref={heading} tabIndex={-1} id="privacy-title">Privacy & analytics</h2>
+      <h2 ref={heading} tabIndex={-1} id="privacy-title">{choice === null && configured ? 'Help us improve Basecamp' : 'Privacy & analytics'}</h2>
+      <p>{configured ? 'May we use Google Analytics cookies to understand visits and clicks to Airbnb? This is optional; booking works either way. Clicks indicate interest, not a completed reservation.' : 'Optional analytics is not currently connected. No Google Analytics or advertising scripts are loaded.'}</p>
+      {configured && <><p role="status">Analytics: {choice === 'granted' ? 'allowed' : choice === 'denied' ? 'declined' : 'not chosen'}.</p><div className="analytics-actions"><button className="button" onClick={() => choose('granted')}>Accept analytics</button><button className="button button-outline" onClick={() => choose('denied')}>Decline analytics</button></div></>}
+      <details className="privacy-details"><summary>Privacy details</summary>
       <p>Reservations and payments take place on Airbnb, under Airbnb’s own privacy policy. We do not collect booking or payment details here. GitHub Pages hosts this site and may process technical request information to deliver it.</p>
       <p>{configured ? 'With your permission, Google Analytics uses cookies to measure page visits, traffic sources, and clicks on our Airbnb buttons. These clicks indicate interest; they do not confirm a reservation. We do not enable Google signals or advertising personalization.' : 'Optional analytics is not currently connected. No Google Analytics or advertising scripts are loaded.'}</p>
       <p>We store your analytics choice on this browser. The soundtrack remembers an explicit pause for the current tab session. You can change your analytics choice here at any time; declining stops future measurement. Existing cookies can be removed through your browser settings.</p>
       <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data from sites that use its services (opens in a new tab)</a>. For privacy questions, contact Sara or Everett through the Airbnb listing.</p>
-      {configured && <><p role="status">Analytics: {choice === 'granted' ? 'allowed' : choice === 'denied' ? 'declined' : 'not chosen'}.</p><div className="analytics-actions"><button className="button" onClick={() => choose('granted')}>Allow analytics</button><button className="button button-outline" onClick={() => choose('denied')}>Decline analytics</button></div></>}
+      </details>
       <button className="button button-outline privacy-close" onClick={() => setOpen(false)}>Close</button>
     </dialog>}
   </>;
