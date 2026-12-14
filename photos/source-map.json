@@ -1,5 +1,8 @@
 [
   { "id": "exterior", "file": "14-Vickie-Exterior-1b.jpg", "alt": "The warmly lit yellow mountain home and covered front porch at dusk", "caption": "Welcome to The Basecamp at Bryce", "position": "50% 55%" },
+  {"id": "hot-tub", "file": "patio-hot-tub.jpeg", "alt": "Illuminated private hot tub on the covered patio, with string lights and the mini putting green beyond", "caption": "A long soak after a day on the mountain"},
+  {"id": "putting-green", "file": "patio-putting-green.webp", "alt": "Mini putting green with three red flags on the paved covered patio, with the hot tub and woods beyond", "caption": "One more putt before dinner"},
+  {"id": "fire-pit", "file": "wooded-fire-pit.avif", "alt": "Wooded fire pit area with Adirondack chairs, string lights, and an illuminated path from the patio", "caption": "Pull up a chair for a slow evening under the trees"},
   { "id": "living", "file": "14-Vickie-Main-Floor-2.jpg", "alt": "Bright living room with a stone fireplace, comfortable sofas, and large windows", "caption": "A cozy place to come together" },
   { "id": "deck", "file": "14-Vickie-Exterior-5.jpg", "alt": "Screened-in deck with a dining table and cushioned seating overlooking the trees", "caption": "Slow mornings on the screened-in deck" },
   { "id": "kitchen", "file": "14-Vickie-Main-Floor-3b.jpg", "alt": "Open kitchen with wood cabinets, a breakfast bar, and a dining table by the windows", "caption": "Dinner together, at your own pace" },

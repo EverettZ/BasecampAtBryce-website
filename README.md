@@ -45,7 +45,7 @@ sh scripts/npm exec -- lighthouse http://127.0.0.1:4173/ --output=html --output-
 - `photos/source-map.json`: the selected original filenames, captions, alt text, and crop positions.
 - `src/photos.json`: generated image manifest. Regenerate rather than editing it manually.
 
-The site uses 18 selected photos from the owner-provided `14-vickie-way-photo-download-1of1-webres` folder. Original copies are kept locally in ignored `photos/originals/`; they are never published. The supplied files are web-resolution images, mostly 1024 pixels wide. The optimizer preserves that limit rather than enlarging them. Replace them with higher-resolution matching originals to improve large-screen sharpness.
+The site uses 21 selected photos: 18 from the owner-provided `14-vickie-way-photo-download-1of1-webres` folder and three new outdoor photos from the owner’s Airbnb gallery (added December 14, 2026). Original copies are kept locally in ignored `photos/originals/`; they are never published. The supplied files are web-resolution images, mostly 1024 pixels wide; the new listing photos are 720 pixels wide. The optimizer preserves that limit rather than enlarging them. Replace them with higher-resolution matching originals to improve large-screen sharpness.
 
 To regenerate image variants after changing originals or the selection:
 
@@ -93,9 +93,9 @@ Suggested hosting settings: build command `npm run build`, output directory `dis
 
 Property amenities, sleeping arrangements, host introduction, and check-in (after 4 PM) / checkout (before 10 AM) were checked against the owner’s [Airbnb listing](https://www.airbnb.com/rooms/1809783027232604288).
 
-Content was rechecked on November 29, 2026. The fireplaces are decorative and cannot be used. The owner supplied the planned 6–7 person hot tub, 6 person sauna, and custom wooded fire pit area on the newly paved back patio, with estimated completion in January 2027. `patioPreview` in `src/content.ts` and its FAQ explicitly mark these as not yet available; update both when the owner confirms completion.
+The owner confirmed installation of the patio hot tub, mini putting green, and fire pit with Adirondack seating for six on December 14, 2026. The updated Airbnb gallery supplied the three outdoor photos used in the patio section and gallery. Photo IDs: hot tub `057d5ed5-c85d-452e-b4d7-19daca5a6d0c`, putting green `96ef1543-2d15-488d-814b-f7abcf8c0757`, and fire pit `0c4e19df-09ad-42ca-ab9a-7fa12d04d84f`. Matching source filenames are in `photos/source-map.json`. The indoor fireplaces remain decorative and cannot be used. The 6-person sauna remains planned for January 2027, with availability unconfirmed; only its FAQ retains the future estimate.
 
-Family-focused copy highlights two families or a small group totaling up to 8 guests. Coffee equipment, flavored syrups, ping-pong, arcade games, play tent, and room locations were checked against the supplied original property photos. No dining seat count or baby-equipment inventory is claimed. There are no guest testimonials or completed-patio photos; add those only when available and verified.
+Family-focused copy highlights two families or a small group totaling up to 8 guests. Coffee equipment, flavored syrups, ping-pong, arcade games, play tent, and room locations were checked against the supplied original property photos. No dining seat count or baby-equipment inventory is claimed. There are no guest testimonials.
 
 Activity and guide links:
 

@@ -3,7 +3,7 @@ import { BedDouble, ChevronDown, ChevronLeft, ChevronRight, Coffee, Gamepad2, Ho
 import { AnalyticsPrivacy, trackBookingClick } from './Analytics';
 import { Soundtrack } from './Soundtrack';
 import { ActivityScene, AdventureLandscape, LakeDoodle, MotionToggle, WhimsyFrame } from './Whimsy';
-import { activities, bedrooms, comforts, familyStay, faqs, links, navigation, patioPreview, photos, property, recommendations, type Photo } from './content';
+import { activities, bedrooms, comforts, familyStay, faqs, links, navigation, patio, photos, property, recommendations, type Photo } from './content';
 
 const icons = { coffee: Coffee, trees: Trees, games: Gamepad2, home: House };
 
@@ -107,13 +107,15 @@ export default function App() {
         <div className="comfort-grid">{comforts.map(item => { const Icon = icons[item.icon]; return <div className="comfort" key={item.title}><Icon aria-hidden="true" strokeWidth={1.3} /><h3>{item.title}</h3><p>{item.text}</p></div>; })}</div>
         <div className="home-extras"><span><Trees size={17} /> Mountain views</span><span>Wi-Fi & workspace</span><span>{property.parking}</span><span>Washer & dryer</span><span>Air conditioning</span></div>
         <p className="fireplace-note">{property.fireplaceNote}</p>
-        <aside className="patio-preview" aria-labelledby="patio-title">
-          <p className="eyebrow">{patioPreview.status}</p>
-          <h3 id="patio-title">{patioPreview.title}</h3>
-          <p className="patio-intro">{patioPreview.description}</p>
-          <dl className="patio-amenities">{patioPreview.amenities.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}</dl>
-          <p className="patio-note">{patioPreview.note}</p>
-        </aside>
+        <section id="patio" className="patio-section" aria-labelledby="patio-title">
+          <p className="eyebrow">{patio.status}</p>
+          <h3 id="patio-title">{patio.title}</h3>
+          <p className="patio-intro">{patio.description}</p>
+          <div className="patio-amenities">{patio.amenities.map(item => <article key={item.id}>
+            <button className="photo-button" onClick={() => openPhoto(item.id)} aria-label={`Open ${item.name.toLowerCase()} photo in gallery`}><PropertyImage id={item.id} sizes="(max-width: 700px) 100vw, 30vw" /></button>
+            <h4>{item.name}</h4><p>{item.text}</p>
+          </article>)}</div>
+        </section>
       </section>
 
       <section className="gallery-section section" aria-labelledby="photos-title"><div className="section-heading"><div><p className="eyebrow">COME ON IN</p><h2 id="photos-title">Picture yourself <em>here.</em></h2></div>{photos.length > 0 && <button className="button button-outline" onClick={() => setGalleryIndex(0)}>View all {photos.length} photos</button>}</div><div className="photo-mosaic">{['kitchen', 'coffee', 'game-room', 'kids'].map((id, index) => <button className={`photo-button mosaic-${index}`} key={id} onClick={() => openPhoto(id)} aria-label={`Open ${photos.find(photo => photo.id === id)?.caption ?? id} photo in gallery`}><PropertyImage id={id} sizes="(max-width: 700px) 50vw, 30vw" /><span className="photo-caption">{photos.find(photo => photo.id === id)?.caption}</span></button>)}</div></section>
@@ -122,7 +124,7 @@ export default function App() {
 
       <section id="lake-laura" className="lake-section" aria-labelledby="lake-title"><div className="lake-photo"><LakeDoodle /><PropertyImage id="lake" sizes="(max-width: 1600px) 100vw, 1600px" /><span className="lake-photo-label"><Waves size={17} aria-hidden="true" /> LAKE LAURA, CLOSE TO HOME</span></div><div className="lake-content"><div className="lake-summary"><p className="eyebrow">LESS SCREEN TIME. MORE SHORE TIME.</p><h2 id="lake-title">Take the<br /><em>long way around.</em></h2><p>Lake Laura is one of our favorite reasons to be here. A quiet walk through the trees. An afternoon on the water. The kind of day that doesn’t need much of a plan.</p></div><div className="lake-details"><div className="lake-loop"><span className="lake-loop-number">2.5<span>miles</span></span><div><h3>A loop worth slowing down for.</h3><p>Follow the approximately 2.5-mile trail around the lake for wooded stretches, water views, and a little breathing room.</p></div></div><p className="lake-small">The trail is easy to moderate with natural, uneven terrain. Swimming, beach access, and paddle rentals are seasonal resort offerings, with separate fees and access rules.</p><ExternalLink href={links.lakeLaura}>Explore Lake Laura</ExternalLink></div></div></section>
 
-      <section id="adventure" className="section adventure-section" aria-labelledby="adventure-title"><div className="centered-heading"><p className="eyebrow">ONE BASECAMP. EVERY SEASON.</p><h2 id="adventure-title">Get out there.<br /><em>Then get comfortable.</em></h2><p>Make it a powder-day getaway, a trail-filled weekend,<br className="desktop-break" /> or a whole lot of nothing. There’s a season for all of it.</p></div><div className="activity-grid">{activities.map(item => <article className={`activity activity-${item.id}`} key={item.id}><ActivityScene kind={item.id} season={item.season} /><div className="activity-copy"><h3>{item.title}</h3><p>{item.text}</p><ExternalLink href={item.url}>{item.linkLabel}</ExternalLink></div></article>)}</div><p className="activity-note">Plan ahead with Bryce Resort for current conditions, tickets, lessons, rentals, and tee times.</p><div className="slow-day"><Coffee size={30} strokeWidth={1} aria-hidden="true" /><div><h3>And some days? Stay right here.</h3><p>Coffee on the deck. A good book. A game with your favorite people. Doing less is a perfectly good plan.</p></div><span className="slow-day-tag">THE ART OF TAKING IT EASY</span></div></section>
+      <section id="adventure" className="section adventure-section" aria-labelledby="adventure-title"><div className="centered-heading"><p className="eyebrow">ONE BASECAMP. EVERY SEASON.</p><h2 id="adventure-title">Get out there.<br /><em>Then get comfortable.</em></h2><p>Make it a powder-day getaway, a trail-filled weekend,<br className="desktop-break" /> or a whole lot of nothing. There’s a season for all of it.</p></div><div className="activity-grid">{activities.map(item => <article className={`activity activity-${item.id}`} key={item.id}><ActivityScene kind={item.id} season={item.season} /><div className="activity-copy"><h3>{item.title}</h3><p>{item.text}</p><ExternalLink href={item.url}>{item.linkLabel}</ExternalLink></div></article>)}</div><p className="activity-note">Plan ahead with Bryce Resort for current conditions, tickets, lessons, rentals, and tee times.</p><div className="slow-day"><Coffee size={30} strokeWidth={1} aria-hidden="true" /><div><h3>And some days? Stay right here.</h3><p>Coffee on the deck. A putting match on the patio. A soak in the hot tub, then an evening around the fire pit. Doing less is a perfectly good plan.</p></div><span className="slow-day-tag">THE ART OF TAKING IT EASY</span></div></section>
 
       <section id="explore" className="section explore-section" aria-labelledby="explore-title"><div className="explore-intro"><p className="eyebrow">A LITTLE FARTHER AFIELD</p><h2 id="explore-title">Make a day<br /><em>of the Valley.</em></h2><p>Good food, small-town discoveries, and a few worthwhile detours. Here are some ideas for your time in the Shenandoah Valley.</p><div className="host-tip"><span>THE HOST’S PICK</span><p>“Our family especially loves grabbing a pizza at Pale Fire Brewing — and a beer for the adults!”</p><span className="host-signature">— Sara & Everett</span></div></div><div className="recommendations">{recommendations.map(item => <article key={item.name}><p className="eyebrow">{item.category}</p><div className="recommendation-title"><h3>{item.name}</h3><span>{item.location}</span></div><p>{item.text}</p><ExternalLink href={item.url}>{item.label}</ExternalLink></article>)}</div></section>
 

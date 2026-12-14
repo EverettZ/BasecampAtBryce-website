@@ -11,6 +11,33 @@
     "avifSrcSet": "./images/exterior-240.avif 240w, ./images/exterior-480.avif 480w, ./images/exterior-800.avif 800w, ./images/exterior-1024.avif 1024w"
   },
   {
+    "id": "hot-tub",
+    "alt": "Illuminated private hot tub on the covered patio, with string lights and the mini putting green beyond",
+    "caption": "A long soak after a day on the mountain",
+    "width": 720,
+    "height": 540,
+    "src": "./images/hot-tub-720.webp",
+    "srcSet": "./images/hot-tub-240.webp 240w, ./images/hot-tub-480.webp 480w, ./images/hot-tub-720.webp 720w"
+  },
+  {
+    "id": "putting-green",
+    "alt": "Mini putting green with three red flags on the paved covered patio, with the hot tub and woods beyond",
+    "caption": "One more putt before dinner",
+    "width": 720,
+    "height": 540,
+    "src": "./images/putting-green-720.webp",
+    "srcSet": "./images/putting-green-240.webp 240w, ./images/putting-green-480.webp 480w, ./images/putting-green-720.webp 720w"
+  },
+  {
+    "id": "fire-pit",
+    "alt": "Wooded fire pit area with Adirondack chairs, string lights, and an illuminated path from the patio",
+    "caption": "Pull up a chair for a slow evening under the trees",
+    "width": 720,
+    "height": 540,
+    "src": "./images/fire-pit-720.webp",
+    "srcSet": "./images/fire-pit-240.webp 240w, ./images/fire-pit-480.webp 480w, ./images/fire-pit-720.webp 720w"
+  },
+  {
     "id": "living",
     "alt": "Bright living room with a stone fireplace, comfortable sofas, and large windows",
     "caption": "A cozy place to come together",
