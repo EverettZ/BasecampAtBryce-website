@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://basecamp.atbryce.com/sitemap.xml

@@ -71,7 +71,7 @@ The website is hosted at **https://basecamp.atbryce.com/** through GitHub Pages.
 
 The repository’s `.github/workflows/pages.yml` uses GitHub’s own actions to install dependencies, build the static website, check its content and photos, and publish only `dist/` to GitHub Pages. It runs automatically on pushes to `main`, or manually from **Actions → Deploy GitHub Pages → Run workflow**. In **Settings → Pages**, the publishing source must be **GitHub Actions**.
 
-The build reads the public site URL from GitHub Pages to generate canonical and social-sharing metadata. Relative asset paths support the repository’s URL subdirectory. No third-party hosting integration, custom secrets, or backend is required. Original photos, local tools, dependencies, and QA artifacts stay out of the published files.
+The build reads the public site URL from GitHub Pages to generate canonical and social-sharing metadata, structured data, robots.txt, and the sitemap. Relative asset paths support the repository’s URL subdirectory. No third-party hosting integration, custom secrets, or backend is required. Original photos, local tools, dependencies, and QA artifacts stay out of the published files.
 
 If you configure a custom domain through GitHub Pages later, rerun the workflow to rebuild the metadata for that address.
 
@@ -85,7 +85,7 @@ When the final public URL is known, include it at build time to generate an abso
 SITE_URL=https://your-domain.example/ sh scripts/npm run build
 ```
 
-Use the full path if deploying in a subdirectory. Without `SITE_URL`, local preview works and social-image metadata remains relative. `public/sitemap.xml` lists the canonical homepage and `public/robots.txt` points to it. Update both if the domain changes; section anchors are not separate pages. The local preview is only bound to this computer.
+Use the full path if deploying in a subdirectory. Without `SITE_URL`, the build uses the established production domain, `https://basecamp.atbryce.com/`. `src/seo.ts` defines that default along with the search title, description, and structured data. The build generates `dist/sitemap.xml` and `dist/robots.txt` from the same URL, so they stay consistent with the canonical and social metadata. Section anchors are not separate pages. `SITE_URL` must use HTTPS and cannot contain credentials, query parameters, or a fragment. The local preview is only bound to this computer.
 
 Suggested hosting settings: build command `npm run build`, output directory `dist`. Cache fingerprinted `assets/` files for one year with `immutable`; revalidate HTML. Revalidate stable image filenames when replacing photos, or purge the host’s image cache. Enable HTTPS and text compression through the host.
 
@@ -108,7 +108,11 @@ No rates, availability, review scores, testimonials, exact travel times, or incl
 
 ## Search and optional measurement
 
-The homepage title and introductory copy describe the vacation rental, Basye, Bryce Resort, and Lake Laura. Keep the `google-site-verification` meta tag in `index.html` to retain the owner's Search Console verification.
+The homepage title, visible heading, introductory copy, and FAQs describe the vacation rental, Basye, Bryce Resort, Lake Laura, and the confirmed amenities. `src/seo.ts` generates matching search and social metadata plus a linked WebSite, WebPage, and House JSON-LD graph. The graph uses the property facts and photo manifest from `src/content.ts`; keep them accurate when amenities or occupancy change. Schema.org counts the three full bathrooms and one half bathroom as four bathroom rooms; the visible copy continues to say 3.5 baths. No prices, ratings, exact coordinates, or unavailable sauna are asserted. Keep the `google-site-verification` meta tag in `index.html` to retain the owner's Search Console verification.
+
+The standard House markup describes the accommodation. Google's special VacationRental markup is deferred until the site has an [eligible partner integration](https://developers.google.com/search/docs/appearance/structured-data/vacation-rental) and the required listing data, including precise coordinates and bathroom imagery. FAQ rich-result markup is not added to this vacation rental site.
+
+After publishing, use the owner's Google Search Console account to inspect `https://basecamp.atbryce.com/`, request indexing, and submit `https://basecamp.atbryce.com/sitemap.xml` if it is not already submitted. Review impressions, clicks, search queries, and mobile Core Web Vitals as field data becomes available. A Lighthouse SEO score checks technical basics and does not measure rankings or guarantee search traffic. These code changes do not submit the sitemap or request indexing automatically.
 
 Google Analytics is configured with the public GitHub Actions repository variable `GA_MEASUREMENT_ID`, exposed to the build as `VITE_GA_MEASUREMENT_ID`. For a local build, supply the same environment variable. Without a valid `G-…` ID, Analytics stays disconnected. A consent dialog opens on page load when the browser has no saved choice. Accept and Decline both save the choice and close the dialog; the footer's privacy control allows later changes. The visitor must accept optional analytics before the Google tag loads. Google signals and advertising personalization are disabled. Automatic enhanced measurement is off in the web stream; custom booking events are explicit. The site's privacy notice describes these choices and links to Google's explanation.
 

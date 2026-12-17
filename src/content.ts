@@ -1,4 +1,4 @@
-import photoData from './photos.json';
+import photoData from './photos.json' with { type: 'json' };
 
 export interface Photo {
   id: string;
@@ -13,17 +13,20 @@ export interface Photo {
 }
 
 export const photos = photoData as Photo[];
+const capacity = { guests: 8, bedrooms: 4, beds: 5, bathrooms: 3.5, fullBathrooms: 3, partialBathrooms: 1 };
 export const property = {
   name: 'The Basecamp at Bryce',
   location: 'Basye, Virginia · Shenandoah Valley',
+  address: { addressLocality: 'Basye', addressRegion: 'VA', addressCountry: 'US' },
+  capacity,
   bookingUrl: 'https://airbnb.com/h/thebasecampatbryce',
   parking: 'Plenty of parking for 4–5 cars',
   fireplaceNote: 'The indoor fireplaces are decorative only and cannot be lit or used.',
   facts: [
-    { value: '8', label: 'guests' },
-    { value: '4', label: 'bedrooms' },
-    { value: '5', label: 'beds' },
-    { value: '3.5', label: 'bathrooms' },
+    { value: String(capacity.guests), label: 'guests' },
+    { value: String(capacity.bedrooms), label: 'bedrooms' },
+    { value: String(capacity.beds), label: 'beds' },
+    { value: String(capacity.bathrooms), label: 'bathrooms' },
   ],
   checkIn: 'After 4:00 PM',
   checkOut: 'Before 10:00 AM',
@@ -32,7 +35,7 @@ export const property = {
 export const links = { lakeLaura: 'https://bryceresort.com/summer/lake-laura' };
 
 export const familyStay = {
-  hero: 'Bring two families or your favorite small group. Four bedrooms, 3.5 baths, and a private hot tub for a little mountain downtime.',
+  hero: 'Slow mornings. Mountain adventures. Settle into our four-bedroom home in Basye, Virginia, near Lake Laura. Sleeps 8, with a private hot tub and room for two families to unwind.',
   introduction: 'Our four-bedroom vacation rental in Basye, Virginia, is in the Bryce Resort community near Lake Laura. Share a mountain getaway with another family or your favorite small group: 3.5 bathrooms and space for up to 8 guests make it easy to spend time together and still find a quiet corner.',
   everyday: 'Gather in the main living room, head downstairs for ping-pong and arcade games, or let little explorers settle into the woodland play area. A fully equipped kitchen and screened-in and open-air decks make shared meals and slow mornings part of the stay. Outside, enjoy a private hot tub, a mini putting green on the patio, and a wooded fire pit with Adirondack seating for six.',
   bedrooms: 'One king, three queens, and one single bed.\nFour bedrooms for a group of up to 8.',
@@ -85,6 +88,8 @@ export const recommendations = [
 ];
 
 export const faqs = [
+  { question: 'Where is Basecamp at Bryce?', answer: 'Basecamp is an independently hosted vacation rental in Basye, Virginia, in the Shenandoah Valley. The home is in the Bryce Resort community near Lake Laura, with skiing, mountain biking, and golf offered separately by the resort.' },
+  { question: 'Does the home have a private hot tub?', answer: 'Yes. The private hot tub is on the covered back patio, alongside a mini putting green. There is also a wooded fire pit area with Adirondack seating for six. These amenities are at the home; resort activities and Lake Laura access are separate.' },
   { question: 'How many people can stay?', answer: 'The home welcomes up to 8 guests, with 4 bedrooms, 5 beds, and 3.5 bathrooms. Sleeping arrangements include one king, three queens, and one single bed.' },
   { question: 'Is Basecamp a good fit for two families?', answer: 'For two families totaling up to 8 guests, there are four bedrooms across three levels, 3.5 bathrooms, a main living room, and a downstairs living and game area. Kids have a woodland-themed play space, while the kitchen and decks offer places to gather. Check the bedroom arrangements above to make sure they work for your group.' },
   { question: 'How do we check availability and book?', answer: 'All bookings are made through Airbnb. Use any “Check availability on Airbnb” button to see current dates, the full price for your stay, house rules, and the cancellation policy that applies to your reservation.' },

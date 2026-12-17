@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { activities, bedrooms, photos, property, recommendations, soundtrack } from '../src/content';
+import { getSiteUrl } from '../src/seo';
 
 assert.equal(property.bookingUrl, 'https://airbnb.com/h/thebasecampatbryce');
 assert.equal(bedrooms.length, 4);
@@ -28,8 +29,43 @@ assert(!html.includes('<!--app-html-->'));
 assert(!html.includes('Original photography coming soon'), 'Production must not contain missing-photo placeholders');
 assert.equal((html.match(/<h1[ >]/g) || []).length, 1, 'Exactly one primary heading');
 assert(html.includes('name="google-site-verification"'), 'Search Console verification must remain published');
+const head = html.split('</head>')[0];
+assert(/<meta charset="UTF-8"\s*\/?>/.test(Buffer.from(html).subarray(0, 1024).toString('utf8')), 'Encoding must be declared within the first 1024 bytes');
+const canonical = getSiteUrl(process.env.SITE_URL).href;
+assert.equal((head.match(/<title>/g) || []).length, 1, 'Exactly one search title');
+assert.equal((head.match(/name="description"/g) || []).length, 1, 'Exactly one search description');
+assert.equal((head.match(/rel="canonical"/g) || []).length, 1, 'Exactly one canonical URL');
+assert(head.includes(`rel="canonical" href="${canonical}"`), 'Canonical must identify the configured public homepage');
+assert(!/noindex/i.test(head), 'Production homepage must remain indexable');
+const mainHeading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, ' ').toLowerCase();
+assert(mainHeading?.includes('bryce resort') && mainHeading.includes('vacation rental'), 'Primary heading must identify the rental and its location');
+for (const tag of ['og:url', 'og:image', 'twitter:image']) {
+  const value = head.match(new RegExp(`(?:property|name)="${tag}" content="([^"]+)"`))?.[1];
+  assert(value && value.startsWith(canonical), `${tag} must use the public site URL, including its deployment path`);
+}
+const jsonScripts = [...head.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+assert.equal(jsonScripts.length, 1, 'Structured data must be present in the initial HTML');
+const data = JSON.parse(jsonScripts[0][1]);
+assert.equal(data['@context'], 'https://schema.org');
+const rental = data['@graph'].find((node: { '@type': string }) => node['@type'] === 'House');
+const page = data['@graph'].find((node: { '@type': string }) => node['@type'] === 'WebPage');
+assert(rental && page, 'Structured data must describe the page and the property');
+assert.equal(page.url, canonical);
+assert.equal(page.mainEntity['@id'], rental['@id']);
+assert.equal(rental.occupancy.value, 8);
+assert.equal(rental.numberOfBedrooms, bedrooms.length);
+assert.equal(rental.numberOfBathroomsTotal, 4, 'Schema bathroom total counts rooms, including the half bath');
+assert.equal(rental.numberOfFullBathrooms + rental.numberOfPartialBathrooms / 2, property.capacity.bathrooms, 'Structured bathroom counts must match the visible 3.5 baths');
+assert.equal(rental.bed.reduce((total: number, bed: { numberOfBeds: number }) => total + bed.numberOfBeds, 0), property.capacity.beds);
+assert.equal(rental.address.addressLocality, 'Basye');
+assert(rental.sameAs.includes(property.bookingUrl));
+assert(!rental.aggregateRating && !rental.offers && !rental.geo, 'Do not invent ratings, prices, or precise location data');
+for (const image of rental.image) {
+  assert(image.startsWith(canonical), 'Structured images must use the public site URL');
+  await access(`dist/${new URL(image).pathname.slice(new URL(canonical).pathname.length)}`);
+}
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-assert(sitemap.includes('<loc>https://basecamp.atbryce.com/</loc>'));
-assert((await readFile('dist/robots.txt', 'utf8')).includes('https://basecamp.atbryce.com/sitemap.xml'));
+assert(sitemap.includes(`<loc>${canonical.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</loc>`), 'Sitemap and canonical must agree');
+assert((await readFile('dist/robots.txt', 'utf8')).includes(`Sitemap: ${new URL('sitemap.xml', canonical).href}`), 'Robots must point to the matching sitemap');
 assert(!html.includes('adsbygoogle'), 'This site promotes the rental and must not load AdSense');
-console.log(`Content and production checks passed: ${photos.length} photos, 4 bedrooms, ${activities.length + recommendations.length} activity links.`);
+console.log(`Content, SEO, and production checks passed: ${photos.length} photos, 4 bedrooms, ${activities.length + recommendations.length} activity links, canonical and structured data.`);
